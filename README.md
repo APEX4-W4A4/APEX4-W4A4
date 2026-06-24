@@ -61,10 +61,17 @@ huggingface-cli download APEX4-W4A4/Llama-3-8b-g128 --local-dir ./checkpoints/ll
 
 ## Installation
 
+Requires an NVIDIA GPU (compute capability >= 8.0) with a **CUDA 12.x toolkit**
+(nvcc; tested with 12.4) and a C++ compiler — needed to build the kernels and
+`fast_hadamard_transform`. The PyTorch CUDA build must match the toolkit
+(we use the cu124 build of PyTorch 2.5.1).
+
 ```bash
+# Install PyTorch first (CUDA 12.4 build; kernels + fast_hadamard_transform compile against it)
+pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 
-# Build the W4A4 CUDA kernels (GPU compute capability >= 8.0, CUDA >= 11.4)
+# Build the W4A4 CUDA kernels
 cd kernels
 python setup.py build_ext --inplace      # produces kernels/APEX4/_CUDA*.so
 cd ..

@@ -1,23 +1,46 @@
-# Core inference + evaluation dependencies for the W4A4 release.
-# Pin versions to match your tested environment before submission.
+# Inference + evaluation dependencies for the W4A4 (APEX4) release.
+# Tested environment: PyTorch 2.5.1 (cu124 build) + CUDA 12.4 toolkit.
+#
+# NOTE: install PyTorch FIRST with the matching CUDA build, because
+# fast_hadamard_transform (and the CUDA kernels) compile against it:
+#     pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+#     pip install -r requirements.txt
+# Building the kernels and fast_hadamard_transform also needs a CUDA 12.x toolkit
+# (nvcc) and a C++ compiler — these are system packages, not pip-installable.
 
-torch>=2.1
-transformers>=4.36,<4.45
-accelerate>=0.33
-safetensors>=0.4
-numpy
-tqdm
-datasets>=2.20          # WikiText-2 / calibration set loading (datautils.py)
-colorama                # datautils.py logging
+torch==2.5.1
+transformers==4.51.3
+tokenizers==0.21.4
+accelerate==1.10.0
+safetensors==0.5.3
+huggingface_hub==0.36.2
+datasets==2.16.1
+numpy==2.3.1
+tqdm==4.67.1
+colorama==0.4.6
+sentencepiece==0.2.1
 
 # Online Hadamard transform used by the W4A4 activation path (quantize/matmul_had.py).
-# https://github.com/Dao-AILab/fast-hadamard-transform
-fast_hadamard_transform
+# Compiles a CUDA extension — needs torch + nvcc present first.
+fast_hadamard_transform==1.0.4.post1
 
-# Optional: ~2-3x faster activation quant/pack on the W4A4 decode path.
+# Optional: faster activation quant/pack on the W4A4 decode path (ships with torch 2.5).
 # QuantLinearTorch falls back to pure-PyTorch if triton is absent.
-# triton>=2.1
+triton==3.1.0
 
-# Optional: only needed for --tasks zero-shot evaluation via the vendored lm_eval/.
-# (lm_eval here is a vendored copy; it pulls these transitively.)
-# sacrebleu  pycountry  rouge_score
+# --- Dependencies of the vendored lm-eval-harness (lm_eval/), for --tasks ---
+# PPL-only evaluation does not need these.
+sqlitedict==2.1.0
+pytablewriter==1.2.1
+jsonlines==4.0.0
+sacrebleu==2.5.1
+rouge_score==0.1.2
+pycountry==24.6.1
+scikit-learn==1.7.1
+scipy==1.16.1
+pandas==2.3.1
+omegaconf==2.3.0
+zstandard==0.23.0
+numexpr==2.11.0
+nltk==3.9.1
+tqdm-multiprocess==0.0.11
