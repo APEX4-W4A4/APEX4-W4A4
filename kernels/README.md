@@ -21,7 +21,7 @@ python setup.py build_ext --inplace   # produces APEX4/_CUDA*.so
 ## Test (kernel correctness + timing)
 
 ```bash
-python -m unittest test_w4a4.py        # run from this kernels/ directory
+python -m unittest test_w4a4.Test.test_groups        # run from this kernels/ directory
 ```
 
 ## Attribution
