@@ -1,5 +1,7 @@
 # APEX4: Efficient Pure W4A4 LLM Inference via Intra-SM Compute Rebalancing
 
+📄 **Paper:** [arXiv:2606.08761](https://arxiv.org/abs/2606.08761)
+
 This repository provides the APEX4 W4A4 (4-bit weight, 4-bit activation) CUDA kernels,
 the quantized-inference layer, accuracy-evaluation code, and pre-quantized checkpoints.
 
@@ -135,3 +137,14 @@ Apache-2.0 (see [LICENSE](LICENSE)). The kernels derive from **Marlin → QQQ**;
 quantization method is **OmniQuant** (Shao et al., ICLR 2024); evaluation uses
 EleutherAI's lm-eval-harness. Full per-component provenance and our contributions are
 in [NOTICE](NOTICE).
+
+## Citation
+
+```bibtex
+@article{guo2026apex4,
+  title={APEX4: Efficient Pure W4A4 LLM Inference via Intra-SM Compute Rebalancing},
+  author={Guo, Hong and Guo, Nianhui and Wang, Weixing and Otholt, Jona and Meinel, Christoph and Yang, Haojin},
+  journal={arXiv preprint arXiv:2606.08761},
+  year={2026}
+}
+```
